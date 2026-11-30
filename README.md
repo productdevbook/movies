@@ -1,3 +1,5 @@
+<p align="center"><img src="public/hamur.svg" width="72" height="72" alt="Hamur"></p>
+
 <h1 align="center">Hamur Movies</h1>
 
 <p align="center">

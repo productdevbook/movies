@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import ExternalLinks from "~/components/ExternalLinks.vue";
-import IconNuxt3 from "~/components/icon/IconNuxt3.vue";
 import IconTMDB from "~/components/icon/IconTMDB.vue";
 import LanguageSwitcher from "~/components/LanguageSwitcher.vue";
 </script>
@@ -8,17 +7,24 @@ import LanguageSwitcher from "~/components/LanguageSwitcher.vue";
 <template>
   <footer p="y10 x6 sm:y15 sm:x15" flex="~ col gap4">
     <div flex="~ row gap2" items-center my2>
-      <img src="/movies-sm.webp" width="25" height="25" alt="Logo">
+      <img src="/hamur.svg" width="25" height="25" alt="Hamur">
       <div text-xl>
         Hamur Movies
       </div>
     </div>
     <div flex="~ row gap2" items-center>
       <div op50 text-sm>
-        Made with Hamur, ported from
+        Made with
       </div>
-      <a href="https://github.com/nuxt/movies" target="_blank" rel="noopener" title="Nuxt Movies">
-        <IconNuxt3 h5 />
+      <a href="https://server.hamur.dev" target="_blank" rel="noopener" title="Hamur" flex="~ row gap1" items-center>
+        <img src="/hamur.svg" width="20" height="20" alt="">
+        <span font-semibold>hamur</span>
+      </a>
+      <div op50 text-sm>
+        , ported from
+      </div>
+      <a href="https://github.com/nuxt/movies" target="_blank" rel="noopener" title="Nuxt Movies" text-sm underline>
+        Nuxt Movies
       </a>
     </div>
     <div flex="~ row gap2" items-center>
@@ -35,7 +41,7 @@ import LanguageSwitcher from "~/components/LanguageSwitcher.vue";
       </p>
     </div>
     <div flex="~ row wrap" gap4 items-center>
-      <ExternalLinks :links="{ github_id: 'nuxt/movies' }" />
+      <ExternalLinks :links="{ github_id: 'productdevbook/movies' }" />
       <LanguageSwitcher />
     </div>
   </footer>

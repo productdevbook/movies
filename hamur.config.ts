@@ -75,7 +75,7 @@ export default defineConfig({
         { property: "og:image", content: "/social-card.png" },
         { name: "twitter:card", content: "summary_large_image" },
       ],
-      link: [{ rel: "icon", type: "image/webp", href: "/movies.webp" }],
+      link: [{ rel: "icon", type: "image/svg+xml", href: "/hamur.svg" }],
     },
   },
 });
