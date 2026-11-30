@@ -18,25 +18,25 @@
     "@hamur/i18n": "link:@hamur/i18n",
     "@hamur/image": "link:@hamur/image",
     "hamur": "link:hamur",
-    "ipx": "4.0.0-beta.1",
-    "vue": "^3.5.44"
+    "ipx": "4.1.0",
+    "vue": "3.5.46"
   },
   "devDependencies": {
-    "@iconify-json/carbon": "^1.2.26",
-    "@iconify-json/cib": "^1.2.3",
-    "@iconify-json/ph": "^1.2.2",
-    "@iconify-json/simple-icons": "^1.2.94",
-    "@iconify-json/twemoji": "^1.2.5",
-    "@types/bun": "^1.4.4",
-    "@unocss/core": "^66.13.0",
-    "@unocss/postcss": "^66.13.0",
-    "@unocss/preset-attributify": "^66.13.0",
-    "@unocss/preset-icons": "^66.13.0",
-    "@unocss/preset-typography": "^66.13.0",
-    "@unocss/preset-wind3": "^66.13.0",
-    "@unocss/reset": "^66.13.0",
-    "postcss": "^8.5.33",
-    "typescript": "~6.0.3",
-    "vue-tsc": "^3.3.13"
+    "@iconify-json/carbon": "1.2.30",
+    "@iconify-json/cib": "1.2.3",
+    "@iconify-json/ph": "1.2.2",
+    "@iconify-json/simple-icons": "1.2.105",
+    "@iconify-json/twemoji": "1.2.5",
+    "@types/bun": "1.4.5",
+    "@unocss/core": "66.13.0",
+    "@unocss/postcss": "66.13.0",
+    "@unocss/preset-attributify": "66.13.0",
+    "@unocss/preset-icons": "66.13.0",
+    "@unocss/preset-typography": "66.13.0",
+    "@unocss/preset-wind3": "66.13.0",
+    "@unocss/reset": "66.13.0",
+    "postcss": "8.5.34",
+    "typescript": "6.0.3",
+    "vue-tsc": "3.3.14"
   }
 }
