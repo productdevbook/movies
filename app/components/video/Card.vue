@@ -3,13 +3,13 @@ import { Img } from "@hamur/image/vue";
 import type { Video } from "~/types";
 import { getVideoLink, useIframeModal } from "~/composables/item";
 
-const props = defineProps<{
+const { item } = defineProps<{
   item: Video;
 }>();
 
 const showModal = useIframeModal();
 function play() {
-  const link = getVideoLink(props.item);
+  const link = getVideoLink(item);
   if (link) showModal(link);
 }
 </script>

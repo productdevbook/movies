@@ -7,16 +7,14 @@ import type { Media, MediaType } from "~/types";
 import ExternalLinks from "~/components/ExternalLinks.vue";
 import { formatLang, formatTime, numberWithCommas } from "~/composables/utils";
 
-const props = withDefaults(defineProps<{
+const { item, type = "movie" } = defineProps<{
   item: Media;
   type?: MediaType;
-}>(), {
-  type: "movie",
-});
+}>();
 
 const { t, d } = useI18n();
-const externalIds = computed(() => ({ ...props.item.external_ids, homepage: props.item.homepage }));
-const directors = computed(() => props.item.credits?.crew.filter((person) => person.job === "Director"));
+const externalIds = computed(() => ({ ...item.external_ids, homepage: item.homepage }));
+const directors = computed(() => item.credits?.crew.filter((person) => person.job === "Director"));
 </script>
 
 <template>

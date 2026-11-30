@@ -7,12 +7,12 @@ import StarsRate from "~/components/StarsRate.vue";
 import { getTrailer, useIframeModal } from "~/composables/item";
 import { formatTime, formatVote } from "~/composables/utils";
 
-const props = defineProps<{
+const { item } = defineProps<{
   item: Media;
 }>();
 
 const { t } = useI18n();
-const trailer = computed(() => getTrailer(props.item));
+const trailer = computed(() => getTrailer(item));
 
 const showModal = useIframeModal();
 function playTrailer() {

@@ -5,12 +5,12 @@ import { computed } from "vue";
 import type { Person } from "~/types";
 import ExternalLinks from "~/components/ExternalLinks.vue";
 
-const props = defineProps<{
+const { item } = defineProps<{
   item: Person;
 }>();
 
 const { t, d } = useI18n();
-const externalIds = computed(() => ({ ...props.item.external_ids, homepage: props.item.homepage }));
+const externalIds = computed(() => ({ ...item.external_ids, homepage: item.homepage }));
 </script>
 
 <template>

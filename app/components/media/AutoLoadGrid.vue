@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { useI18n } from "@hamur/i18n/vue";
-import { onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from "vue";
 import type { Media, MediaPage, MediaType } from "~/types";
 import MediaCard from "~/components/media/Card.vue";
 import MediaGrid from "~/components/media/Grid.vue";
 
-const props = defineProps<{
+const { first, fetch } = defineProps<{
   first: MediaPage;
   type: MediaType;
   fetch: (page: number) => Promise<MediaPage>;
@@ -16,19 +16,19 @@ const emit = defineEmits<{ error: [error: unknown] }>();
 
 const { t } = useI18n();
 
-const items = ref<Media[]>([...props.first.results]);
-const tailEl = ref<HTMLDivElement>();
+const items = ref<Media[]>([...first.results]);
+const tailEl = useTemplateRef<HTMLDivElement>("tailEl");
 const isLoading = ref(false);
 
-let page = props.first.page;
-let pages = props.first.total_pages;
+let page = first.page;
+let pages = first.total_pages;
 
 watch(
-  () => props.first,
-  (first) => {
-    items.value = [...first.results];
-    page = first.page;
-    pages = first.total_pages;
+  () => first,
+  (value) => {
+    items.value = [...value.results];
+    page = value.page;
+    pages = value.total_pages;
   },
 );
 
@@ -36,7 +36,7 @@ async function loadNext() {
   if (isLoading.value || page >= pages) return;
   isLoading.value = true;
   try {
-    const next = await props.fetch(page + 1);
+    const next = await fetch(page + 1);
     page = next.page;
     pages = next.total_pages;
     items.value.push(...next.results);

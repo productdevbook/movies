@@ -6,13 +6,13 @@ import type { QueryItem } from "~/constants/lists";
 import CarouselBase from "~/components/carousel/Base.vue";
 import MediaCard from "~/components/media/Card.vue";
 
-const props = defineProps<{
+const { query } = defineProps<{
   query: QueryItem;
   priority?: boolean;
 }>();
 
 const { t } = useI18n();
-const { data } = useAsyncData(listMedia, () => ({ type: props.query.type, query: props.query.query, page: 1 }));
+const { data } = useAsyncData(listMedia, () => ({ type: query.type, query: query.query, page: 1 }));
 </script>
 
 <template>

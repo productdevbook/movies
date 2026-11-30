@@ -2,9 +2,9 @@
 import { computed } from "vue";
 import { starsClip } from "~/composables/utils";
 
-const props = withDefaults(defineProps<{ value?: number }>(), { value: 0 });
+const { value = 0 } = defineProps<{ value?: number }>();
 
-const style = computed(() => starsClip(props.value));
+const style = computed(() => starsClip(value));
 </script>
 
 <template>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { useTemplateRef } from "vue";
 
-const scrollEl = ref<HTMLDivElement>();
+const scrollEl = useTemplateRef<HTMLDivElement>("scrollEl");
 
 function scrollLeft() {
   scrollEl.value?.scrollBy({ left: -window.innerWidth, behavior: "smooth" });

@@ -3,7 +3,7 @@ import { getMediaByGenre } from "#server";
 import type { Media, MediaPage, MediaType } from "~/types";
 import MediaAutoLoadGrid from "~/components/media/AutoLoadGrid.vue";
 
-const props = defineProps<{
+const { type, genre } = defineProps<{
   type: MediaType;
   genre: string;
   name?: string;
@@ -11,7 +11,7 @@ const props = defineProps<{
 }>();
 
 function fetchPage(page: number) {
-  return getMediaByGenre({ type: props.type, genre: props.genre, page });
+  return getMediaByGenre({ type: type, genre: genre, page });
 }
 </script>
 

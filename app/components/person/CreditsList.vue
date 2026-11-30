@@ -3,13 +3,13 @@ import { Link } from "@hamur/adapter-vue";
 import { useI18n } from "@hamur/i18n/vue";
 import type { Media } from "~/types";
 
-const props = defineProps<{
+const { items } = defineProps<{
   items: Media[];
   title: string;
 }>();
 
 const { t } = useI18n();
-const credits = [...props.items]
+const credits = [...items]
   .sort((a, b) => (b.release_date || b.first_air_date || "9999").localeCompare(a.release_date || a.first_air_date || "9999"));
 </script>
 

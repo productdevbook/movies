@@ -2,12 +2,12 @@
 import { computed } from "vue";
 import type { ExternalIds } from "~/types";
 
-const props = defineProps<{
+const { links } = defineProps<{
   links: ExternalIds
 }>()
 
 const imdbType = computed(() => {
-  if (props.links.imdb_id?.startsWith('nm'))
+  if (links.imdb_id?.startsWith('nm'))
     return 'name'
 
   return 'title'
