@@ -1,0 +1,23 @@
+<script lang="ts">
+import type { PageMeta } from "hamur/app";
+
+export const meta = {
+  key: (route) => route.fullPath,
+} satisfies PageMeta;
+</script>
+
+<script setup lang="ts">
+import { useData } from "@hamur/adapter-vue";
+import PersonDetails from "~/components/person/Details.vue";
+import TheFooter from "~/components/TheFooter.vue";
+import type { Route } from "./+types/[id]";
+
+const person = useData<Route.Name>();
+</script>
+
+<template>
+  <div>
+    <PersonDetails :item="person" />
+    <TheFooter />
+  </div>
+</template>
