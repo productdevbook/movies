@@ -1,13 +1,13 @@
 # Hamur Movies
 
-[Nuxt Movies](https://github.com/nuxt/movies) rebuilt on [Hamur](https://github.com/productdevbook/cati) with Vue. It is the same TMDB client: home rows and hero, movie and TV lists, detail pages with overview, videos and photos, cast, similar titles, person and genre pages, search with infinite load, the trailer and photo modals, 14 languages and images resized through the movies proxy's ipx. The original is MIT, © Nuxt Team; this port keeps its license.
+[Nuxt Movies](https://github.com/nuxt/movies) rebuilt on [Hamur](https://github.com/productdevbook/hamur) with Vue. It is the same TMDB client: home rows and hero, movie and TV lists, detail pages with overview, videos and photos, cast, similar titles, person and genre pages, search with infinite load, the trailer and photo modals, 14 languages and images resized through the movies proxy's ipx. The original is MIT, © Nuxt Team; this port keeps its license.
 
 ## Run it
 
 Hamur is not published yet, so the app installs it from a checkout next to this folder:
 
 ```sh
-git clone https://github.com/productdevbook/cati.git ../cati
+git clone https://github.com/productdevbook/hamur.git ../cati
 (cd ../cati && bun install)
 bun install
 bun run dev
