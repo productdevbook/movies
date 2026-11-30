@@ -1,43 +1,33 @@
-# Hamur Movies
+<h1 align="center">Hamur Movies</h1>
 
-[Nuxt Movies](https://github.com/nuxt/movies) rebuilt on Hamur with Vue. It is the same TMDB client: home rows and hero, movie and TV lists, detail pages with overview, videos and photos, cast, similar titles, person and genre pages, search with infinite load, the trailer and photo modals, 14 languages and images resized through the movies proxy's ipx. The original is MIT, © Nuxt Team; this port keeps its license.
+<p align="center">
+  <a href="https://github.com/nuxt/movies">Nuxt Movies</a>, rebuilt on <a href="https://server.hamur.dev">Hamur</a> with Vue.
+</p>
 
-## Run it
+<p align="center">
+  <a href="https://hamur-movies.srvrun.workers.dev"><b>Live demo</b></a> &nbsp;·&nbsp;
+  <a href="https://server.hamur.dev"><b>Hamur docs</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/nuxt/movies"><b>Original</b></a>
+</p>
 
-Hamur is not published yet, so the app links its packages from a checkout of the framework in `../cati`, next to this folder. Once Hamur is on npm, these become plain npm dependencies.
+A TMDB client: trending rows, movie and TV lists, detail pages with videos, photos and cast, people, genres, search with infinite load, 14 languages. Same app as the original, every page server-rendered, running on a Cloudflare Worker.
+
+## Run
+
+Hamur is not on npm yet, so the app links it from a framework checkout in `../cati`.
 
 ```sh
-bun run setup
-bun run dev
+bun run setup   # link Hamur and install
+bun run dev     # http://localhost:3000
+bun run build && bun run start
 ```
 
-`bun run setup` (`scripts/setup.sh`) runs `bun install` in `../cati`, so the linked sources find their own imports in its `node_modules`; then `bun link` in `packages/hamur`, `adapter-vue`, `css`, `fonts`, `i18n` and `image`; then `bun install` here, which installs them through the `link:` entries of `package.json` (`"hamur": "link:hamur"`, `"@hamur/i18n": "link:@hamur/i18n"` …). Set `HAMUR_DIR` to use a checkout elsewhere. A `file:` dependency does not work: the packages' `"hamur": "workspace:*"` peer fails with `Workspace dependency "hamur" not found`.
-
-| Script | Does |
-|---|---|
-| `bun run setup` | links the Hamur packages and installs |
-| `bun run dev` | `hamur dev` on http://localhost:3000 |
-| `bun run build` | `hamur build` into `.output/` |
-| `bun run start` | `hamur preview`, serves the build |
-| `bun test` | the unit tests in `test/` |
-| `bun run typecheck` | `hamur typecheck` (vue-tsc) |
-
-By default the app reads TMDB and the images from the public proxy `https://movies-proxy.vercel.app`, as the original does. To serve the proxy from this app instead, build with `MOVIES_API_URL=` (empty) and start the server with `TMDB_API_KEY=<your key>`: `/tmdb/**` and `/ipx/**` then answer here, and without the key they answer 404.
-
-## Deploy to Cloudflare Workers
-
-Live at https://hamur-movies.srvrun.workers.dev.
+## Deploy
 
 ```sh
 bunx hamur build --mode cloudflare
 bunx wrangler deploy --config .output/wrangler.json
 ```
-
-The `cloudflare` mode (`$env.cloudflare` in `hamur.config.ts`) selects the `cloudflare` preset and swaps `ipx` for a stub that answers 501, since a Worker cannot run `sharp`; the app keeps reading TMDB and images from the public proxy, so nothing else changes.
-
-## Styling
-
-UnoCSS runs through its PostCSS plugin, `@unocss/postcss`, under `@hamur/css`: `hamur.config.ts` adds the plugin to `cssCompilers.postcss.plugins`, `app/styles/uno.css` holds `@unocss;`, and `uno.config.ts` keeps the original shortcuts, the `primary` color and the presets (Wind3, Attributify, Icons, Typography). The DM Sans, DM Serif Display and DM Mono fonts come from `@hamur/fonts` instead of the web-fonts preset, so they are self-hosted at build time.
 
 ## From Nuxt to Hamur
 
@@ -45,7 +35,6 @@ UnoCSS runs through its PostCSS plugin, `@unocss/postcss`, under `@hamur/css`: `
 |---|---|
 | `nuxt.config.ts` | `hamur.config.ts` |
 | auto-imports | explicit imports in every file |
-| `app/app.vue` with `<NuxtPage :key="locale">` | `app/app.vue` with `<Outlet :key="locale.code">` |
 | `app/error.vue`, `clearError({ redirect: '/' })` | `app/error.vue`, `useError()` and `clearError({ redirect: "/" })` from `@hamur/adapter-vue` |
 | `NuxtLink`, `v-slot="{ isActive }"` | `Link`, `custom` with `v-slot="{ attrs, active }"` |
 | top-level `await` of composables in pages | an `x.load.ts` beside each page, read with `useData()` |
@@ -66,3 +55,7 @@ UnoCSS runs through its PostCSS plugin, `@unocss/postcss`, under `@hamur/css`: `
 | `@vueuse/core` (`onKeyDown`, `onClickOutside`, `useIntervalFn`, `useDebounceFn`) | plain listeners and timers in the components |
 | `@unocss/nuxt` | `@unocss/postcss` under `@hamur/css` |
 | Vitest and `@nuxt/test-utils` | `bun test` |
+
+## License
+
+MIT. Original © Nuxt Team.
