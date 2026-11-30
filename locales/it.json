@@ -43,5 +43,9 @@
   "{count} items": "{count} risultati",
   "Search result for: {currentSearch}": "Risultati per: {currentSearch}",
   "Error occurred on fetching": "C'è stato un errore nel caricamento",
-  "Retry": "Riprova"
+  "Retry": "Riprova",
+  "Home": "Home",
+  "Movies": "Film",
+  "TV Shows": "Serie TV",
+  "Search": "Cerca"
 }

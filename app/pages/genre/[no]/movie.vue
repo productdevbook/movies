@@ -15,5 +15,5 @@ const data = useData<Route.Name>();
 </script>
 
 <template>
-  <GenreGrid v-bind="data" />
+  <GenreGrid :type="data.type" :genre="data.genre" :name="data.name" :first="data.first" />
 </template>

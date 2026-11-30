@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from "@hamur/i18n/vue";
-import { onBeforeUnmount, onMounted, ref } from "vue";
+import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 import type { Media, MediaType, PageResult } from "#shared/types";
 import MediaCard from "~/components/media/Card.vue";
 import MediaGrid from "~/components/media/Grid.vue";
@@ -22,6 +22,15 @@ const isLoading = ref(false);
 
 let page = props.first.page;
 let pages = props.first.total_pages;
+
+watch(
+  () => props.first,
+  (first) => {
+    items.value = [...first.results];
+    page = first.page;
+    pages = first.total_pages;
+  },
+);
 
 async function loadNext() {
   if (isLoading.value || page >= pages) return;

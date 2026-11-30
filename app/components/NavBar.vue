@@ -1,8 +1,17 @@
 <script setup lang="ts">
-import { Link } from "@hamur/adapter-vue";
+import { useLink } from "@hamur/adapter-vue";
 import { useI18n } from "@hamur/i18n/vue";
 
 const { t } = useI18n();
+
+const items = [
+  { to: "/", title: "Home", icon: "i-ph-house", activeIcon: "i-ph-house-fill text-primary" },
+  { to: "/movie", title: "Movies", icon: "i-ph-film-strip", activeIcon: "i-ph-film-strip-fill text-primary" },
+  { to: "/tv", title: "TV Shows", icon: "i-ph-television-simple", activeIcon: "i-ph-television-simple-fill text-primary" },
+  { to: "/search", title: "Search", icon: "i-ph-magnifying-glass", activeIcon: "i-ph-magnifying-glass-fill text-primary" },
+] as const;
+
+const links = items.map((item) => ({ ...item, link: useLink(item.to) }));
 </script>
 
 <template>
@@ -15,26 +24,9 @@ const { t } = useI18n();
     border="t lg:r base"
     bg-black
   >
-    <Link v-slot="{ attrs, active }" to="/" custom>
-      <a v-bind="attrs" :title="t('Home')">
-        <div text-2xl :class="active ? 'i-ph-house-fill text-primary' : 'i-ph-house'" />
-      </a>
-    </Link>
-    <Link v-slot="{ attrs, active }" to="/movie" custom>
-      <a v-bind="attrs" :title="t('Movies')">
-        <div text-2xl :class="active ? 'i-ph-film-strip-fill text-primary' : 'i-ph-film-strip'" />
-      </a>
-    </Link>
-    <Link v-slot="{ attrs, active }" to="/tv" custom>
-      <a v-bind="attrs" :title="t('TV Shows')">
-        <div text-2xl :class="active ? 'i-ph-television-simple-fill text-primary' : 'i-ph-television-simple'" />
-      </a>
-    </Link>
-    <Link v-slot="{ attrs, active }" to="/search" custom>
-      <a v-bind="attrs" :title="t('Search')">
-        <div text-2xl :class="active ? 'i-ph-magnifying-glass-fill text-primary' : 'i-ph-magnifying-glass'" />
-      </a>
-    </Link>
+    <a v-for="item of links" :key="item.to" v-bind="item.link.value.attrs" :title="t(item.title)">
+      <div text-2xl :class="item.link.value.active ? item.activeIcon : item.icon" />
+    </a>
   </nav>
 </template>
 

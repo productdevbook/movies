@@ -1,14 +1,13 @@
 import { getPerson } from "#server";
 import { getImage } from "@hamur/image/vue";
-import type { LoadHead } from "hamur/app";
-import type { Route } from "./+types/[id]";
+import type { Load, LoadHead } from "hamur/app";
 
-export const load = (async (ctx) => getPerson({ id: String(ctx.params.id) })) satisfies Route.Load;
+export const load = (async (ctx) => ({ person: await getPerson({ id: String(ctx.params.id) }) })) satisfies Load;
 
 export const head = (({ data }) => ({
-  title: data.name,
-  meta: [
-    { name: "description", content: data.biography || data.name },
-    { property: "og:image", content: getImage(`/tmdb${data.profile_path}`, { width: 1200, height: 630, fit: "cover" }).url },
-  ],
+  title: data.person.name,
+  seo: {
+    description: data.person.biography || data.person.name,
+    ogImage: getImage(`/tmdb${data.person.profile_path}`, { width: 1200, height: 630, fit: "cover" }).url,
+  },
 })) satisfies LoadHead<typeof load>;

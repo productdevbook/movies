@@ -1,12 +1,12 @@
 import { createError, defineHandler, getRequestURL, getRouterParam, useRuntimeEnv } from "hamur/server";
 import { requestTMDB } from "./utils/tmdb-proxy.ts";
 
-type FetchHandler = (request: Request) => Promise<Response>;
+type FetchHandler = (request: Request) => Response | Promise<Response>;
 
 let ipx: Promise<FetchHandler> | undefined;
 
 function ipxHandler(): Promise<FetchHandler> {
-  ipx ??= import("ipx").then(({ createIPX, createIPXFetchHandler, ipxHttpStorage }) =>
+  return (ipx ??= import("ipx").then(({ createIPX, createIPXFetchHandler, ipxHttpStorage }) =>
     createIPXFetchHandler(
       createIPX({
         maxAge: 3600,
@@ -17,8 +17,7 @@ function ipxHandler(): Promise<FetchHandler> {
         storage: ipxHttpStorage({ domains: ["image.tmdb.org", "img.youtube.com"] }),
       }),
     ),
-  );
-  return ipx;
+  ));
 }
 
 function apiKey(): string {

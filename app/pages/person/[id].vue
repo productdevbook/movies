@@ -12,12 +12,12 @@ import PersonDetails from "~/components/person/Details.vue";
 import TheFooter from "~/components/TheFooter.vue";
 import type { Route } from "./+types/[id]";
 
-const person = useData<Route.Name>();
+const data = useData<Route.Name>();
 </script>
 
 <template>
   <div>
-    <PersonDetails :item="person" />
+    <PersonDetails :item="data.person" />
     <TheFooter />
   </div>
 </template>
