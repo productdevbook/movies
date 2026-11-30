@@ -4,17 +4,19 @@
 
 ## Run it
 
-Hamur is not published yet, so the app installs it from a checkout next to this folder:
+Hamur is not published yet, so the app links its packages from a checkout next to this folder:
 
 ```sh
 git clone https://github.com/productdevbook/hamur.git ../cati
-(cd ../cati && bun install)
-bun install
+bun run setup
 bun run dev
 ```
 
+`bun run setup` (`scripts/setup.sh`) runs `bun install` in `../cati`, so the linked sources find their own imports in its `node_modules`; then `bun link` in `packages/hamur`, `adapter-vue`, `css`, `fonts`, `i18n` and `image`; then `bun install` here, which installs them through the `link:` entries of `package.json` (`"hamur": "link:hamur"`, `"@hamur/i18n": "link:@hamur/i18n"` …). Set `HAMUR_DIR` to use a checkout elsewhere. A `file:` dependency does not work: the packages' `"hamur": "workspace:*"` peer fails with `Workspace dependency "hamur" not found`.
+
 | Script | Does |
 |---|---|
+| `bun run setup` | links the Hamur packages and installs |
 | `bun run dev` | `hamur dev` on http://localhost:3000 |
 | `bun run build` | `hamur build` into `.output/` |
 | `bun run start` | `hamur preview`, serves the build |

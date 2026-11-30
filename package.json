@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "setup": "sh scripts/setup.sh",
     "dev": "hamur dev",
     "build": "hamur build",
     "start": "hamur preview",
@@ -11,12 +12,12 @@
     "postinstall": "hamur typegen"
   },
   "dependencies": {
-    "@hamur/adapter-vue": "file:../cati/packages/adapter-vue",
-    "@hamur/css": "file:../cati/packages/css",
-    "@hamur/fonts": "file:../cati/packages/fonts",
-    "@hamur/i18n": "file:../cati/packages/i18n",
-    "@hamur/image": "file:../cati/packages/image",
-    "hamur": "file:../cati/packages/hamur",
+    "@hamur/adapter-vue": "link:@hamur/adapter-vue",
+    "@hamur/css": "link:@hamur/css",
+    "@hamur/fonts": "link:@hamur/fonts",
+    "@hamur/i18n": "link:@hamur/i18n",
+    "@hamur/image": "link:@hamur/image",
+    "hamur": "link:hamur",
     "ipx": "4.0.0-beta.1",
     "vue": "^3.5.44"
   },

@@ -8,7 +8,6 @@ import PhotoModal from "~/components/photo/Modal.vue";
 const locale = useLocale();
 
 useHead({
-  title: "Hamur Movies",
   titleTemplate: (title?: string) => (title && title !== "Hamur Movies" ? `${title} · Hamur Movies` : "Hamur Movies"),
 });
 </script>
