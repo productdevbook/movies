@@ -60,6 +60,13 @@ export default defineConfig({
   build: {
     external: ["ipx", "sharp"],
   },
+  $env: {
+    cloudflare: {
+      preset: "cloudflare",
+      build: { external: [] },
+      alias: { ipx: "./server/utils/ipx-unavailable.ts" },
+    },
+  },
   app: {
     head: {
       meta: [

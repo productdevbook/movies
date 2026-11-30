@@ -24,6 +24,17 @@ bun run dev
 
 By default the app reads TMDB and the images from the public proxy `https://movies-proxy.vercel.app`, as the original does. To serve the proxy from this app instead, build with `MOVIES_API_URL=` (empty) and start the server with `TMDB_API_KEY=<your key>`: `/tmdb/**` and `/ipx/**` then answer here, and without the key they answer 404.
 
+## Deploy to Cloudflare Workers
+
+Live at https://hamur-movies.srvrun.workers.dev.
+
+```sh
+bunx hamur build --mode cloudflare
+bunx wrangler deploy --config .output/wrangler.json
+```
+
+The `cloudflare` mode (`$env.cloudflare` in `hamur.config.ts`) selects the `cloudflare` preset and swaps `ipx` for a stub that answers 501, since a Worker cannot run `sharp`; the app keeps reading TMDB and images from the public proxy, so nothing else changes.
+
 ## Styling
 
 UnoCSS runs through its PostCSS plugin, `@unocss/postcss`, under `@hamur/css`: `hamur.config.ts` adds the plugin to `cssCompilers.postcss.plugins`, `app/styles/uno.css` holds `@unocss;`, and `uno.config.ts` keeps the original shortcuts, the `primary` color and the presets (Wind3, Attributify, Icons, Typography). The DM Sans, DM Serif Display and DM Mono fonts come from `@hamur/fonts` instead of the web-fonts preset, so they are self-hosted at build time.
