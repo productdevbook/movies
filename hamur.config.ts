@@ -1,0 +1,74 @@
+import unocss from "@unocss/postcss";
+import { defineConfig } from "hamur";
+import unoConfig from "./uno.config.ts";
+
+const apiBaseUrl = process.env.MOVIES_API_URL ?? "https://movies-proxy.vercel.app";
+
+export default defineConfig({
+  framework: "vue",
+  modules: ["@hamur/css", "@hamur/fonts", "@hamur/i18n", "@hamur/image"],
+  css: ["@unocss/reset/tailwind.css", "~/styles/uno.css", "~/styles/main.css"],
+  cssCompilers: {
+    postcss: {
+      plugins: [unocss({ cwd: import.meta.dir, configOrPath: unoConfig })],
+    },
+  },
+  fonts: {
+    families: [
+      { name: "DM Sans", provider: "google" },
+      { name: "DM Serif Display", provider: "google" },
+      { name: "DM Mono", provider: "google" },
+    ],
+  },
+  i18n: {
+    locales: [
+      { code: "en", language: "en", name: "English" },
+      { code: "fa-ir", language: "fa-IR", name: "فارسی" },
+      { code: "de-de", language: "de-DE", name: "Deutsch" },
+      { code: "es-es", language: "es-ES", name: "Español" },
+      { code: "it", language: "it", name: "Italiano" },
+      { code: "ja", language: "ja", name: "日本語" },
+      { code: "zh-cn", language: "zh-CN", name: "简体中文" },
+      { code: "pt-pt", language: "pt-PT", name: "Português" },
+      { code: "pt-br", language: "pt-BR", name: "Português do Brasil" },
+      { code: "ru-ru", language: "ru-RU", name: "Русский" },
+      { code: "fr-fr", language: "fr-FR", name: "Français" },
+      { code: "uk-ua", language: "uk-UA", name: "Українська" },
+      { code: "vi", language: "vi", name: "Tiếng Việt" },
+      { code: "km", language: "km", name: "ភាសាខ្មែរ" },
+    ],
+    defaultLocale: "en",
+    strategy: "no_prefix",
+    fallback: "default",
+  },
+  image: {
+    provider: "proxy",
+    providers: {
+      proxy: { provider: "./app/image-provider.ts", options: { baseURL: `${apiBaseUrl}/ipx` } },
+    },
+    format: ["webp"],
+    widths: [400, 500, 800, 1000, 1200, 1220, 2440],
+  },
+  runtimeConfig: {
+    apiBaseUrl,
+  },
+  routeRules: {
+    "/**": { cache: { maxAge: 120 } },
+    "/tmdb/**": { cors: true, swr: 3600 },
+    "/ipx/**": { cors: true, cache: false },
+  },
+  build: {
+    external: ["ipx", "sharp"],
+  },
+  app: {
+    head: {
+      meta: [
+        { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+        { name: "description", content: "A TMDB client built with Hamur, ported from Nuxt Movies" },
+        { property: "og:image", content: "/social-card.png" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      link: [{ rel: "icon", type: "image/webp", href: "/movies.webp" }],
+    },
+  },
+});
