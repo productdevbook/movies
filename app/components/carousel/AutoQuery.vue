@@ -2,7 +2,7 @@
 import { Link, useAsyncData } from "@hamur/adapter-vue";
 import { useI18n } from "@hamur/i18n/vue";
 import { listMedia } from "#server";
-import type { QueryItem } from "#shared/types";
+import type { QueryItem } from "~/constants/lists";
 import CarouselBase from "~/components/carousel/Base.vue";
 import MediaCard from "~/components/media/Card.vue";
 

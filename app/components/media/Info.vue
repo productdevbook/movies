@@ -3,7 +3,7 @@ import { Link } from "@hamur/adapter-vue";
 import { useI18n } from "@hamur/i18n/vue";
 import { Img } from "@hamur/image/vue";
 import { computed } from "vue";
-import type { Media, MediaType } from "#shared/types";
+import type { Media, MediaType } from "~/types";
 import ExternalLinks from "~/components/ExternalLinks.vue";
 import { formatLang, formatTime, numberWithCommas } from "~/composables/utils";
 

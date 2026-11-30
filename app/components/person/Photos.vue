@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from "@hamur/i18n/vue";
-import type { Person } from "#shared/types";
+import type { Person } from "~/types";
 import PhotoCard from "~/components/photo/Card.vue";
 
 defineProps<{

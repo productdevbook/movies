@@ -2,7 +2,7 @@
 import { useI18n } from "@hamur/i18n/vue";
 import { Img } from "@hamur/image/vue";
 import { computed } from "vue";
-import type { Media } from "#shared/types";
+import type { Media } from "~/types";
 import StarsRate from "~/components/StarsRate.vue";
 import { getTrailer, useIframeModal } from "~/composables/item";
 import { formatTime, formatVote } from "~/composables/utils";

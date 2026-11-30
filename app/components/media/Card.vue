@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { Link } from "@hamur/adapter-vue";
 import { Img } from "@hamur/image/vue";
-import type { Media, MediaType, QueryItem } from "#shared/types";
+import type { Media, MediaType } from "~/types";
+import type { QueryItem } from "~/constants/lists";
 import StarsRate from "~/components/StarsRate.vue";
 import { formatVote } from "~/composables/utils";
 

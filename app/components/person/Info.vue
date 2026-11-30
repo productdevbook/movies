@@ -2,7 +2,7 @@
 import { useI18n } from "@hamur/i18n/vue";
 import { Img } from "@hamur/image/vue";
 import { computed } from "vue";
-import type { Person } from "#shared/types";
+import type { Person } from "~/types";
 import ExternalLinks from "~/components/ExternalLinks.vue";
 
 const props = defineProps<{

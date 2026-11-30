@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from "@hamur/i18n/vue";
 import { ref } from "vue";
-import type { Person } from "#shared/types";
+import type { Person } from "~/types";
 import MediaCard from "~/components/media/Card.vue";
 import MediaGrid from "~/components/media/Grid.vue";
 import PersonCredits from "~/components/person/Credits.vue";

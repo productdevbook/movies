@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from "@hamur/i18n/vue";
 import { ref } from "vue";
-import type { Media, MediaType } from "#shared/types";
+import type { Media, MediaType } from "~/types";
 import MediaOverview from "~/components/media/Overview.vue";
 import MediaPhotos from "~/components/media/Photos.vue";
 import MediaVideos from "~/components/media/Videos.vue";

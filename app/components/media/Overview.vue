@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from "@hamur/i18n/vue";
-import type { Media, MediaType } from "#shared/types";
+import type { Media, MediaType } from "~/types";
 import CarouselBase from "~/components/carousel/Base.vue";
 import MediaInfo from "~/components/media/Info.vue";
 import PersonCard from "~/components/person/Card.vue";

@@ -1,6 +1,6 @@
 import { useTranslation } from "@hamur/i18n/server";
 import { $fetch, createError, defineHandler, useRuntimeConfig, type HamurEvent } from "hamur/server";
-import type { Genre, Media, MediaType, PageResult, Person } from "#shared/types";
+import type { Genre, Media, MediaType, PageResult, Person } from "./tmdb-types.ts";
 import { isBlocked, withoutBlocked } from "./utils/blocked.ts";
 import { isTMDBPath } from "./utils/tmdb-proxy.ts";
 

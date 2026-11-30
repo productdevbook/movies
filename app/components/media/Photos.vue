@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from "@hamur/i18n/vue";
-import type { Media } from "#shared/types";
+import type { Media } from "~/types";
 import PhotoCard from "~/components/photo/Card.vue";
 import { useImageModal } from "~/composables/item";
 

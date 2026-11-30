@@ -25,7 +25,7 @@ export interface Media {
   revenue?: number
   status?: string
   genres?: Genre[]
-  production_companies?: any[]
+  production_companies?: { id: number, name: string }[]
   videos?: {
     results: Video[]
   }
@@ -117,14 +117,4 @@ export interface PageResult<T> {
 export interface Genre {
   id: number
   name: string
-}
-
-export interface QueryItem {
-  type: MediaType
-  title: string
-  query: string
-}
-
-export interface Credits {
-  cast: Media[]
 }

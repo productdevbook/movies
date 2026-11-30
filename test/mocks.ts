@@ -1,4 +1,4 @@
-import type { Image, Media, Person, Video } from '../shared/types.ts'
+import type { Image, Media, Person, Video } from '../server/tmdb-types.ts'
 
 export function mockPerson(overrides: Partial<Person> = {}): Person {
   return {

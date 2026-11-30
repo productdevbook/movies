@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { useI18n } from "@hamur/i18n/vue";
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
-import type { Media, MediaType, PageResult } from "#shared/types";
+import type { Media, MediaPage, MediaType } from "~/types";
 import MediaCard from "~/components/media/Card.vue";
 import MediaGrid from "~/components/media/Grid.vue";
 
 const props = defineProps<{
-  first: PageResult<Media>;
+  first: MediaPage;
   type: MediaType;
-  fetch: (page: number) => Promise<PageResult<Media>>;
+  fetch: (page: number) => Promise<MediaPage>;
   count?: number;
 }>();
 

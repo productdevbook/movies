@@ -1,4 +1,4 @@
-import type { Media, PageResult } from "#shared/types";
+import type { Media, PageResult } from "../tmdb-types.ts";
 
 const blocked = new Set([
   "66046",

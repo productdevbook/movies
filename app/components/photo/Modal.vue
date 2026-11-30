@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Img } from "@hamur/image/vue";
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
-import type { Image } from "#shared/types";
+import type { Image } from "~/types";
 import { provideImageModal } from "~/composables/item";
 
 const images = ref<Image[] | null>(null);

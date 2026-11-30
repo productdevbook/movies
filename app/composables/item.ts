@@ -1,4 +1,4 @@
-import type { Image, Media, Video } from "#shared/types";
+import type { Image, Media, Video } from "~/types";
 import { useSingleton } from "./utils.ts";
 
 export function getTrailer(item: Media) {

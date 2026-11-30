@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Link } from "@hamur/adapter-vue";
 import { Img } from "@hamur/image/vue";
-import type { Person } from "#shared/types";
+import type { Person } from "~/types";
 
 defineProps<{
   item: Person;

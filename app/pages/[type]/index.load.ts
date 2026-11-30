@@ -1,6 +1,6 @@
 import { getMedia, listMedia } from "#server";
 import type { Load, LoadHead } from "hamur/app";
-import type { MediaType } from "#shared/types";
+import type { MediaType } from "~/types";
 import { QUERY_LIST } from "~/constants/lists";
 
 export const load = (async (ctx) => {
