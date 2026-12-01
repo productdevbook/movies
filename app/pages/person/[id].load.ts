@@ -8,6 +8,8 @@ export const head = (({ data }) => ({
   title: data.person.name,
   seo: {
     description: data.person.biography || data.person.name,
+    ogTitle: data.person.name,
+    ogDescription: data.person.biography || data.person.name,
     ogImage: getImage(`/tmdb${data.person.profile_path}`, { width: 1200, height: 630, fit: "cover" }).url,
   },
 })) satisfies LoadHead<typeof load>;

@@ -14,6 +14,8 @@ export const head = (({ data }) => ({
   title: data.item.name || data.item.title,
   seo: {
     description: data.item.overview,
+    ogTitle: data.item.name || data.item.title,
+    ogDescription: data.item.overview,
     ogImage: getImage(`/tmdb${data.item.poster_path}`, { width: 1200, height: 630, fit: "cover" }).url,
   },
 })) satisfies LoadHead<typeof load>;

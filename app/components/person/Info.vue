@@ -41,7 +41,7 @@ const externalIds = computed(() => ({ ...item.external_ids, homepage: item.homep
       </div>
 
       <div text-sm op80>
-        <ul grid="~ cols-[max-content_1fr] gap3" items-center>
+        <div grid="~ cols-[max-content_1fr] gap3" items-center>
           <template v-if="item.known_for_department">
             <div op60 data-testid="known-for-label">
               {{ t("Known for") }}
@@ -67,7 +67,7 @@ const externalIds = computed(() => ({ ...item.external_ids, homepage: item.homep
               {{ d(new Date(item.birthday)) }}
             </div>
           </template>
-        </ul>
+        </div>
       </div>
 
       <div data-testid="external-links">

@@ -40,7 +40,7 @@ const directors = computed(() => item.credits?.crew.filter((person) => person.jo
       </div>
 
       <div text-sm op80>
-        <ul grid="~ cols-[max-content_1fr] lg:cols-[max-content_1fr_max-content_1fr] gap3" items-center>
+        <div grid="~ cols-[max-content_1fr] lg:cols-[max-content_1fr_max-content_1fr] gap3" items-center>
           <template v-if="item.release_date">
             <div>
               {{ t("Release Date") }}
@@ -136,7 +136,7 @@ const directors = computed(() => item.credits?.crew.filter((person) => person.jo
               {{ item.production_companies.map(i => i.name).join(', ') }}
             </div>
           </template>
-        </ul>
+        </div>
       </div>
 
       <div>

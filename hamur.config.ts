@@ -7,7 +7,7 @@ const siteUrl = "https://hamur-movies.srvrun.workers.dev";
 
 export default defineConfig({
   framework: "vue",
-  site: { url: siteUrl, name: "Hamur Movies" },
+  site: { url: siteUrl, name: "Hamur Movies", env: "production" },
   modules: ["@hamur/css", "@hamur/fonts", "@hamur/i18n", "@hamur/image"],
   css: ["@unocss/reset/tailwind.css", "~/styles/uno.css", "~/styles/main.css"],
   cssCompilers: {
