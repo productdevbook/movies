@@ -48,6 +48,8 @@ import LanguageSwitcher from "~/components/LanguageSwitcher.vue";
         <div i-simple-icons:github />
         <span>GitHub</span>
       </a>
+      <a href="https://discord.hamur.dev" target="_blank" rel="noopener" title="Hamur on Discord" flex="~ row gap2" items-center n-link>
+        <div i-simple-icons:discord /><span>Discord</span></a>
       <LanguageSwitcher />
     </div>
   </footer>
