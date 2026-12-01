@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import ExternalLinks from "~/components/ExternalLinks.vue";
 import IconTMDB from "~/components/icon/IconTMDB.vue";
 import LanguageSwitcher from "~/components/LanguageSwitcher.vue";
 </script>
@@ -16,7 +15,7 @@ import LanguageSwitcher from "~/components/LanguageSwitcher.vue";
       <div op50 text-sm>
         Made with
       </div>
-      <a href="https://server.hamur.dev" target="_blank" rel="noopener" title="Hamur" flex="~ row gap1" items-center>
+      <a href="https://hamur.dev" target="_blank" rel="noopener" title="Hamur" flex="~ row gap1" items-center>
         <img src="/hamur.svg" width="20" height="20" alt="">
         <span font-semibold>hamur</span>
       </a>
@@ -40,8 +39,15 @@ import LanguageSwitcher from "~/components/LanguageSwitcher.vue";
         This project uses the TMDB API but is not endorsed or certified by TMDB.
       </p>
     </div>
-    <div flex="~ row wrap" gap4 items-center>
-      <ExternalLinks :links="{ github_id: 'productdevbook/movies' }" />
+    <div flex="~ row wrap" gap5 items-center text-sm>
+      <a href="https://hamur.dev" target="_blank" rel="noopener" title="Hamur" flex="~ row gap2" items-center n-link>
+        <img src="/hamur.svg" width="18" height="18" alt="">
+        <span>hamur.dev</span>
+      </a>
+      <a href="https://github.com/productdevbook/movies" target="_blank" rel="noopener" title="Source on GitHub" flex="~ row gap2" items-center n-link>
+        <div i-simple-icons:github />
+        <span>GitHub</span>
+      </a>
       <LanguageSwitcher />
     </div>
   </footer>
