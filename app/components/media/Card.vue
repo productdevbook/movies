@@ -25,6 +25,7 @@ defineProps<{
         v-if="item.poster_path"
         :width="400"
         :height="600"
+        sizes="160px md:240px"
         fit="cover"
         format="webp"
         :src="`/tmdb${item.poster_path}`"

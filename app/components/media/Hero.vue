@@ -30,6 +30,7 @@ function playTrailer() {
       <Img
         :width="1220"
         :height="659"
+        sizes="100vw lg:67vw"
         fit="cover"
         format="webp"
         :src="`/tmdb${item.backdrop_path}`"
