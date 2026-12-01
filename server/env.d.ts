@@ -1,7 +1,7 @@
 declare module "hamur/server" {
   interface HamurRuntimeEnv {
-    TMDB_API_KEY?: string;
+    TMDB_API_KEY?: string
   }
 }
 
-export {};
+export {}

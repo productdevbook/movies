@@ -1,4 +1,4 @@
-import type { Media, PageResult } from "../tmdb-types.ts";
+import type { Media, PageResult } from "../tmdb-types.ts"
 
 const blocked = new Set([
   "66046",
@@ -29,12 +29,12 @@ const blocked = new Set([
   "119773",
   "223890",
   "229955",
-]);
+])
 
 export function isBlocked(id: string | number): boolean {
-  return blocked.has(String(id));
+  return blocked.has(String(id))
 }
 
 export function withoutBlocked<T extends PageResult<Media>>(page: T): T {
-  return { ...page, results: page.results.filter((media) => !isBlocked(media.id)) };
+  return { ...page, results: page.results.filter((media) => !isBlocked(media.id)) }
 }

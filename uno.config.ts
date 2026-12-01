@@ -1,8 +1,8 @@
-import presetAttributify from "@unocss/preset-attributify";
-import presetIcons from "@unocss/preset-icons";
-import presetTypography from "@unocss/preset-typography";
-import presetWind3 from "@unocss/preset-wind3";
-import type { UserConfig } from "@unocss/core";
+import type { UserConfig } from "@unocss/core"
+import presetAttributify from "@unocss/preset-attributify"
+import presetIcons from "@unocss/preset-icons"
+import presetTypography from "@unocss/preset-typography"
+import presetWind3 from "@unocss/preset-wind3"
 
 export default {
   content: { filesystem: ["app/**/*.{vue,ts}"] },
@@ -24,4 +24,4 @@ export default {
     },
   },
   presets: [presetWind3(), presetAttributify(), presetIcons({ scale: 1.2 }), presetTypography()],
-} satisfies UserConfig;
+} satisfies UserConfig

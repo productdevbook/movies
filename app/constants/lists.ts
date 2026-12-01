@@ -1,9 +1,9 @@
-import type { MediaType } from "~/types";
+import type { MediaType } from "~/types"
 
 export interface QueryItem {
-  type: MediaType;
-  title: string;
-  query: string;
+  type: MediaType
+  title: string
+  query: string
 }
 
 export const QUERY_LIST = {
@@ -18,4 +18,4 @@ export const QUERY_LIST = {
     { type: "tv", title: "Top Rated TV Shows", query: "top_rated" },
     { type: "tv", title: "TV Shows Airing Today", query: "airing_today" },
   ],
-} as const satisfies Record<MediaType, readonly QueryItem[]>;
+} as const satisfies Record<MediaType, readonly QueryItem[]>

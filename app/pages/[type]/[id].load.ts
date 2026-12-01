@@ -1,14 +1,17 @@
-import { getMedia, getRecommendations } from "#server";
-import { getImage } from "@hamur/image/vue";
-import type { Load, LoadHead } from "hamur/app";
-import type { MediaType } from "~/types";
+import { getImage } from "@hamur/image/vue"
+import type { Load, LoadHead } from "hamur/app"
+import { getMedia, getRecommendations } from "#server"
+import type { MediaType } from "~/types"
 
 export const load = (async (ctx) => {
-  const type = ctx.params.type as MediaType;
-  const id = String(ctx.params.id);
-  const [item, recommendations] = await Promise.all([getMedia({ type, id }), getRecommendations({ type, id })]);
-  return { type, item, recommendations };
-}) satisfies Load;
+  const type = ctx.params.type as MediaType
+  const id = String(ctx.params.id)
+  const [item, recommendations] = await Promise.all([
+    getMedia({ type, id }),
+    getRecommendations({ type, id }),
+  ])
+  return { type, item, recommendations }
+}) satisfies Load
 
 export const head = (({ data }) => ({
   title: data.item.name || data.item.title,
@@ -16,6 +19,7 @@ export const head = (({ data }) => ({
     description: data.item.overview,
     ogTitle: data.item.name || data.item.title,
     ogDescription: data.item.overview,
-    ogImage: getImage(`/tmdb${data.item.poster_path}`, { width: 1200, height: 630, fit: "cover" }).url,
+    ogImage: getImage(`/tmdb${data.item.poster_path}`, { width: 1200, height: 630, fit: "cover" })
+      .url,
   },
-})) satisfies LoadHead<typeof load>;
+})) satisfies LoadHead<typeof load>

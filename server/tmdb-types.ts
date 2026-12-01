@@ -1,4 +1,4 @@
-export type MediaType = 'movie' | 'tv'
+export type MediaType = "movie" | "tv"
 
 export interface Media {
   adult: boolean
@@ -25,7 +25,7 @@ export interface Media {
   revenue?: number
   status?: string
   genres?: Genre[]
-  production_companies?: { id: number, name: string }[]
+  production_companies?: { id: number; name: string }[]
   videos?: {
     results: Video[]
   }
