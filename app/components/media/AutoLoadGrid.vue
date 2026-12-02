@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useI18n } from "@hamur/i18n/vue";
 import { onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from "vue";
-import type { Media, MediaPage, MediaType } from "~/types";
-import MediaCard from "~/components/media/Card.vue";
-import MediaGrid from "~/components/media/Grid.vue";
+import type { Media, MediaPage, MediaType } from "#app/types";
+import MediaCard from "#app/components/media/Card.vue";
+import MediaGrid from "#app/components/media/Grid.vue";
 
 const { first, fetch } = defineProps<{
   first: MediaPage;

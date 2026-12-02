@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
-import { provideIframeModal } from "~/composables/item";
+import { provideIframeModal } from "#app/composables/item";
 
 const src = ref<string | null>(null);
 const el = useTemplateRef<HTMLIFrameElement>("el");

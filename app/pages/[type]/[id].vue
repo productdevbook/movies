@@ -10,11 +10,11 @@ export const meta = {
 <script setup lang="ts">
 import { useData } from "@hamur/adapter-vue";
 import { useI18n } from "@hamur/i18n/vue";
-import CarouselBase from "~/components/carousel/Base.vue";
-import MediaCard from "~/components/media/Card.vue";
-import MediaDetails from "~/components/media/Details.vue";
-import MediaHero from "~/components/media/Hero.vue";
-import TheFooter from "~/components/TheFooter.vue";
+import CarouselBase from "#app/components/carousel/Base.vue";
+import MediaCard from "#app/components/media/Card.vue";
+import MediaDetails from "#app/components/media/Details.vue";
+import MediaHero from "#app/components/media/Hero.vue";
+import TheFooter from "#app/components/TheFooter.vue";
 import type { Route } from "./+types/[id]";
 
 const data = useData<Route.Name>();

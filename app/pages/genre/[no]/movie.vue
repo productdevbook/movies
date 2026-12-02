@@ -8,7 +8,7 @@ export const meta = {
 
 <script setup lang="ts">
 import { useData } from "@hamur/adapter-vue";
-import GenreGrid from "~/components/media/GenreGrid.vue";
+import GenreGrid from "#app/components/media/GenreGrid.vue";
 import type { Route } from "./+types/movie";
 
 const data = useData<Route.Name>();

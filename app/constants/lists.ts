@@ -1,4 +1,4 @@
-import type { MediaType } from "~/types"
+import type { MediaType } from "#app/types"
 
 export interface QueryItem {
   type: MediaType

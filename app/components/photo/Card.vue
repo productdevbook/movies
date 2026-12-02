@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Img } from "@hamur/image/vue";
-import type { Image } from "~/types";
+import type { Image } from "#app/types";
 
 defineProps<{
   item: Image;

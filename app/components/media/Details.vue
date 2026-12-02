@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { useI18n } from "@hamur/i18n/vue";
 import { ref } from "vue";
-import type { Media, MediaType } from "~/types";
-import MediaOverview from "~/components/media/Overview.vue";
-import MediaPhotos from "~/components/media/Photos.vue";
-import MediaVideos from "~/components/media/Videos.vue";
+import type { Media, MediaType } from "#app/types";
+import MediaOverview from "#app/components/media/Overview.vue";
+import MediaPhotos from "#app/components/media/Photos.vue";
+import MediaVideos from "#app/components/media/Videos.vue";
 
 defineProps<{
   item: Media;

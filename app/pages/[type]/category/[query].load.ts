@@ -1,5 +1,5 @@
 import { listMedia } from "#server"
-import type { MediaType } from "~/types"
+import type { MediaType } from "#app/types"
 import type { Route } from "./+types/[query]"
 
 export const load = (async (ctx) => {

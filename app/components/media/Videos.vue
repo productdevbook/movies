@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from "@hamur/i18n/vue";
-import type { Media } from "~/types";
-import VideoCard from "~/components/video/Card.vue";
+import type { Media } from "#app/types";
+import VideoCard from "#app/components/video/Card.vue";
 
 defineProps<{
   item: Media;

@@ -1,6 +1,17 @@
+import { resolve } from "node:path"
 import unocss from "@unocss/postcss"
+import type { BunPlugin } from "bun"
 import { defineConfig } from "hamur"
 import unoConfig from "./uno.config.ts"
+
+const ipxUnavailable: BunPlugin = {
+  name: "ipx-unavailable",
+  setup(builder) {
+    builder.onResolve({ filter: /^ipx$/ }, () => ({
+      path: resolve(import.meta.dir, "server/utils/ipx-unavailable.ts"),
+    }))
+  },
+}
 
 const apiBaseUrl = process.env.MOVIES_API_URL ?? "https://movies-proxy.vercel.app"
 const siteUrl = "https://hamur-movies.srvrun.workers.dev"
@@ -9,7 +20,6 @@ export default defineConfig({
   framework: "vue",
   site: { url: siteUrl, name: "Hamur Movies", env: "production" },
   modules: ["@hamur/css", "@hamur/fonts", "@hamur/i18n", "@hamur/image"],
-  css: ["@unocss/reset/tailwind.css", "~/styles/uno.css", "~/styles/main.css"],
   cssCompilers: {
     postcss: {
       plugins: [unocss({ cwd: import.meta.dir, configOrPath: unoConfig })],
@@ -65,8 +75,7 @@ export default defineConfig({
   $env: {
     cloudflare: {
       preset: "cloudflare",
-      build: { external: [] },
-      alias: { ipx: "./server/utils/ipx-unavailable.ts" },
+      build: { external: [], plugins: [ipxUnavailable] },
     },
   },
   app: {

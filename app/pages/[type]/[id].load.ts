@@ -1,7 +1,7 @@
 import { getImage } from "@hamur/image/vue"
 import type { Load, LoadHead } from "hamur/app"
 import { getMedia, getRecommendations } from "#server"
-import type { MediaType } from "~/types"
+import type { MediaType } from "#app/types"
 
 export const load = (async (ctx) => {
   const type = ctx.params.type as MediaType

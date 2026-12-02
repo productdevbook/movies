@@ -1,6 +1,6 @@
 import { getMedia, listMedia } from "#server"
-import { QUERY_LIST } from "~/constants/lists"
-import type { Media } from "~/types"
+import { QUERY_LIST } from "#app/constants/lists"
+import type { Media } from "#app/types"
 import type { Route } from "./+types/index"
 
 const HERO_KEYS = [

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { Link, useData } from "@hamur/adapter-vue";
-import CarouselAutoQuery from "~/components/carousel/AutoQuery.vue";
-import MediaHero from "~/components/media/Hero.vue";
-import TheFooter from "~/components/TheFooter.vue";
-import { QUERY_LIST } from "~/constants/lists";
+import CarouselAutoQuery from "#app/components/carousel/AutoQuery.vue";
+import MediaHero from "#app/components/media/Hero.vue";
+import TheFooter from "#app/components/TheFooter.vue";
+import { QUERY_LIST } from "#app/constants/lists";
 import type { Route } from "./+types/index";
 
 const data = useData<Route.Name>();

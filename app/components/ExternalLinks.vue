@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import type { ExternalIds } from "~/types";
+import type { ExternalIds } from "#app/types";
 
 const { links } = defineProps<{
   links: ExternalIds

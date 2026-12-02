@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { useI18n } from "@hamur/i18n/vue";
 import { ref } from "vue";
-import type { Person } from "~/types";
-import MediaCard from "~/components/media/Card.vue";
-import MediaGrid from "~/components/media/Grid.vue";
-import PersonCredits from "~/components/person/Credits.vue";
-import PersonInfo from "~/components/person/Info.vue";
-import PersonPhotos from "~/components/person/Photos.vue";
+import type { Person } from "#app/types";
+import MediaCard from "#app/components/media/Card.vue";
+import MediaGrid from "#app/components/media/Grid.vue";
+import PersonCredits from "#app/components/person/Credits.vue";
+import PersonInfo from "#app/components/person/Info.vue";
+import PersonPhotos from "#app/components/person/Photos.vue";
 
 defineProps<{
   item: Person;

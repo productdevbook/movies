@@ -8,8 +8,8 @@ export const meta = {
 
 <script setup lang="ts">
 import { useData } from "@hamur/adapter-vue";
-import PersonDetails from "~/components/person/Details.vue";
-import TheFooter from "~/components/TheFooter.vue";
+import PersonDetails from "#app/components/person/Details.vue";
+import TheFooter from "#app/components/TheFooter.vue";
 import type { Route } from "./+types/[id]";
 
 const data = useData<Route.Name>();

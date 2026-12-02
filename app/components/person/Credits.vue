@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from "@hamur/i18n/vue";
-import type { Person } from "~/types";
-import PersonCreditsList from "~/components/person/CreditsList.vue";
+import type { Person } from "#app/types";
+import PersonCreditsList from "#app/components/person/CreditsList.vue";
 
 defineProps<{
   item: Person;

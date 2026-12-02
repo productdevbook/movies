@@ -11,7 +11,7 @@ import { useData, useHead, useRouter } from "@hamur/adapter-vue";
 import { useI18n } from "@hamur/i18n/vue";
 import { searchShows } from "#server";
 import { computed, onBeforeUnmount, ref, watch } from "vue";
-import MediaAutoLoadGrid from "~/components/media/AutoLoadGrid.vue";
+import MediaAutoLoadGrid from "#app/components/media/AutoLoadGrid.vue";
 import type { Route } from "./+types/search";
 
 const data = useData<Route.Name>();

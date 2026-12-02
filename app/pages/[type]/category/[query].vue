@@ -9,7 +9,7 @@ export const meta = {
 <script setup lang="ts">
 import { useData } from "@hamur/adapter-vue";
 import { listMedia } from "#server";
-import MediaAutoLoadGrid from "~/components/media/AutoLoadGrid.vue";
+import MediaAutoLoadGrid from "#app/components/media/AutoLoadGrid.vue";
 import type { Route } from "./+types/[query]";
 
 const data = useData<Route.Name>();

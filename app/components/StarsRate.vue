@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { starsClip } from "~/composables/utils";
+import { starsClip } from "#app/composables/utils";
 
 const { value = 0 } = defineProps<{ value?: number }>();
 

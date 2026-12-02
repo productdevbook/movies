@@ -1,5 +1,5 @@
 import { getGenreList, getMediaByGenre } from "#server"
-import type { MediaType } from "~/types"
+import type { MediaType } from "#app/types"
 
 export async function loadGenre(type: MediaType, genre: string) {
   const [list, first] = await Promise.all([

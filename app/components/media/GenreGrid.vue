@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { getMediaByGenre } from "#server";
-import type { Media, MediaPage, MediaType } from "~/types";
-import MediaAutoLoadGrid from "~/components/media/AutoLoadGrid.vue";
+import type { Media, MediaPage, MediaType } from "#app/types";
+import MediaAutoLoadGrid from "#app/components/media/AutoLoadGrid.vue";
 
 const { type, genre } = defineProps<{
   type: MediaType;

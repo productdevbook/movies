@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Link } from "@hamur/adapter-vue";
 import { useI18n } from "@hamur/i18n/vue";
-import type { Media } from "~/types";
+import type { Media } from "#app/types";
 
 const { items } = defineProps<{
   items: Media[];

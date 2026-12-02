@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useI18n } from "@hamur/i18n/vue";
-import type { Media, MediaType } from "~/types";
-import CarouselBase from "~/components/carousel/Base.vue";
-import MediaInfo from "~/components/media/Info.vue";
-import PersonCard from "~/components/person/Card.vue";
+import type { Media, MediaType } from "#app/types";
+import CarouselBase from "#app/components/carousel/Base.vue";
+import MediaInfo from "#app/components/media/Info.vue";
+import PersonCard from "#app/components/person/Card.vue";
 
 defineProps<{
   item: Media;

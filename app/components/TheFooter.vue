@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import IconTMDB from "~/components/icon/IconTMDB.vue";
-import LanguageSwitcher from "~/components/LanguageSwitcher.vue";
+import IconTMDB from "#app/components/icon/IconTMDB.vue";
+import LanguageSwitcher from "#app/components/LanguageSwitcher.vue";
 </script>
 
 <template>

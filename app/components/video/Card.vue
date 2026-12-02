@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Img } from "@hamur/image/vue";
-import type { Video } from "~/types";
-import { getVideoLink, useIframeModal } from "~/composables/item";
+import type { Video } from "#app/types";
+import { getVideoLink, useIframeModal } from "#app/composables/item";
 
 const { item } = defineProps<{
   item: Video;

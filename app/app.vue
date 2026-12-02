@@ -1,8 +1,11 @@
 <script setup lang="ts">
+import "@unocss/reset/tailwind.css";
+import "#app/styles/uno.css";
+import "#app/styles/main.css";
 import { Outlet, useHead } from "@hamur/adapter-vue";
-import IframeModal from "~/components/IframeModal.vue";
-import NavBar from "~/components/NavBar.vue";
-import PhotoModal from "~/components/photo/Modal.vue";
+import IframeModal from "#app/components/IframeModal.vue";
+import NavBar from "#app/components/NavBar.vue";
+import PhotoModal from "#app/components/photo/Modal.vue";
 
 useHead({
   titleTemplate: (title?: string) => (title && title !== "Hamur Movies" ? `${title} · Hamur Movies` : "Hamur Movies"),
