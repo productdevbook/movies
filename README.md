@@ -16,10 +16,8 @@ A TMDB client: trending rows, movie and TV lists, detail pages with videos, phot
 
 ## Run
 
-Hamur is not on npm yet, so the app links it from a framework checkout in `../cati`.
-
 ```sh
-bun run setup   # link Hamur and install
+bun install
 bun run dev     # http://localhost:3000
 bun run build && bun run start
 ```
