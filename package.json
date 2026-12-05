@@ -17,12 +17,12 @@
     "format": "biome check --write ."
   },
   "dependencies": {
-    "@hamur/adapter-vue": "0.0.2",
-    "@hamur/css": "0.0.2",
-    "@hamur/fonts": "0.0.2",
+    "@hamur/adapter-vue": "0.0.3",
+    "@hamur/css": "0.0.3",
+    "@hamur/fonts": "0.0.3",
     "@hamur/i18n": "0.0.2",
-    "@hamur/image": "0.0.2",
-    "hamur": "0.0.2",
+    "@hamur/image": "0.0.3",
+    "hamur": "0.0.3",
     "ipx": "4.1.0",
     "vue": "3.5.46"
   },
