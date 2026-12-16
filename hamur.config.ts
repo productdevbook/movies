@@ -20,51 +20,52 @@ const ipxUnavailable: BunPlugin = {
 const apiBaseUrl = process.env.MOVIES_API_URL ?? "https://movies-proxy.vercel.app"
 const siteUrl = "https://hamur-movies.srvrun.workers.dev"
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   framework: "vue",
   site: { url: siteUrl, name: "Hamur Movies", env: "production" },
-  modules: [css, fonts, i18n, image],
-  cssCompilers: {
-    postcss: {
-      plugins: [unocss({ cwd: import.meta.dir, configOrPath: unoConfig })],
-    },
-  },
-  fonts: {
-    families: [
-      { name: "DM Sans", provider: "google" },
-      { name: "DM Serif Display", provider: "google" },
-      { name: "DM Mono", provider: "google" },
-    ],
-  },
-  i18n: {
-    locales: [
-      { code: "en", language: "en", name: "English" },
-      { code: "fa-ir", language: "fa-IR", name: "فارسی" },
-      { code: "de-de", language: "de-DE", name: "Deutsch" },
-      { code: "es-es", language: "es-ES", name: "Español" },
-      { code: "it", language: "it", name: "Italiano" },
-      { code: "ja", language: "ja", name: "日本語" },
-      { code: "zh-cn", language: "zh-CN", name: "简体中文" },
-      { code: "pt-pt", language: "pt-PT", name: "Português" },
-      { code: "pt-br", language: "pt-BR", name: "Português do Brasil" },
-      { code: "ru-ru", language: "ru-RU", name: "Русский" },
-      { code: "fr-fr", language: "fr-FR", name: "Français" },
-      { code: "uk-ua", language: "uk-UA", name: "Українська" },
-      { code: "vi", language: "vi", name: "Tiếng Việt" },
-      { code: "km", language: "km", name: "ភាសាខ្មែរ" },
-    ],
-    defaultLocale: "en",
-    strategy: "no_prefix",
-    fallback: "default",
-  },
-  image: {
-    provider: "proxy",
-    providers: {
-      proxy: { provider: "./app/image-provider.ts", options: { baseURL: `${apiBaseUrl}/ipx` } },
-    },
-    format: ["webp"],
-    widths: [400, 500, 800, 1000, 1200, 1220, 2440],
-  },
+  use: [
+    css({
+      postcss: {
+        plugins: [unocss({ cwd: import.meta.dir, configOrPath: unoConfig })],
+      },
+    }),
+    fonts({
+      families: [
+        { name: "DM Sans", provider: "google" },
+        { name: "DM Serif Display", provider: "google" },
+        { name: "DM Mono", provider: "google" },
+      ],
+    }),
+    i18n({
+      locales: [
+        { code: "en", language: "en", name: "English" },
+        { code: "fa-ir", language: "fa-IR", name: "فارسی" },
+        { code: "de-de", language: "de-DE", name: "Deutsch" },
+        { code: "es-es", language: "es-ES", name: "Español" },
+        { code: "it", language: "it", name: "Italiano" },
+        { code: "ja", language: "ja", name: "日本語" },
+        { code: "zh-cn", language: "zh-CN", name: "简体中文" },
+        { code: "pt-pt", language: "pt-PT", name: "Português" },
+        { code: "pt-br", language: "pt-BR", name: "Português do Brasil" },
+        { code: "ru-ru", language: "ru-RU", name: "Русский" },
+        { code: "fr-fr", language: "fr-FR", name: "Français" },
+        { code: "uk-ua", language: "uk-UA", name: "Українська" },
+        { code: "vi", language: "vi", name: "Tiếng Việt" },
+        { code: "km", language: "km", name: "ភាសាខ្មែរ" },
+      ],
+      defaultLocale: "en",
+      strategy: "no_prefix",
+      fallback: "default",
+    }),
+    image({
+      provider: "proxy",
+      providers: {
+        proxy: { provider: "./app/image-provider.ts", options: { baseURL: `${apiBaseUrl}/ipx` } },
+      },
+      format: ["webp"],
+      widths: [400, 500, 800, 1000, 1200, 1220, 2440],
+    }),
+  ],
   runtimeConfig: {
     apiBaseUrl,
   },
@@ -73,15 +74,11 @@ export default defineConfig({
     "/tmdb/**": { cors: true, swr: 3600 },
     "/ipx/**": { cors: true, cache: false },
   },
-  build: {
-    external: ["ipx", "sharp"],
-  },
-  $env: {
-    cloudflare: {
-      preset: "cloudflare",
-      build: { external: [], plugins: [ipxUnavailable] },
-    },
-  },
+  preset: mode === "cloudflare" ? "cloudflare" : undefined,
+  build:
+    mode === "cloudflare"
+      ? { external: [], plugins: [ipxUnavailable] }
+      : { external: ["ipx", "sharp"] },
   app: {
     head: {
       meta: [
@@ -98,4 +95,4 @@ export default defineConfig({
       link: [{ rel: "icon", type: "image/svg+xml", href: "/hamur.svg" }],
     },
   },
-})
+}))
