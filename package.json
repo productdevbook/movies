@@ -13,8 +13,9 @@
     "test": "bun test",
     "typecheck": "hamur typecheck",
     "postinstall": "hamur typegen",
-    "lint": "biome check .",
-    "format": "biome check --write ."
+    "lint": "oxlint",
+    "format": "bun fmt .",
+    "format:check": "bun fmt --check ."
   },
   "dependencies": {
     "@hamur/adapter-vue": "0.3.2",
@@ -27,7 +28,6 @@
     "vue": "3.5.46"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
     "@iconify-json/carbon": "1.2.30",
     "@iconify-json/cib": "1.2.3",
     "@iconify-json/ph": "1.2.2",
@@ -41,6 +41,7 @@
     "@unocss/preset-typography": "66.13.0",
     "@unocss/preset-wind3": "66.13.0",
     "@unocss/reset": "66.13.0",
+    "oxlint": "1.96.0",
     "postcss": "8.5.34",
     "typescript": "6.0.3",
     "vue-tsc": "3.3.14"
