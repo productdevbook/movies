@@ -1,5 +1,12 @@
 import { useTranslation } from "@hamur/i18n/server"
-import { $fetch, createError, defineHandler, type HamurEvent, useRuntimeConfig } from "hamur/server"
+import {
+  $fetch,
+  createError,
+  defineHandler,
+  FetchError,
+  type HamurEvent,
+  useRuntimeConfig,
+} from "hamur/server"
 import type { Genre, Media, MediaType, PageResult, Person } from "./tmdb-types.ts"
 import { isBlocked, withoutBlocked } from "./utils/blocked.ts"
 import { isTMDBPath } from "./utils/tmdb-proxy.ts"
@@ -10,10 +17,16 @@ async function fetchTMDB<T>(event: HamurEvent, path: string, query: Query = {}):
   if (!isTMDBPath(path)) throw createError({ status: 400, statusText: "Invalid TMDB path" })
   const { locale } = await useTranslation(event)
   const { apiBaseUrl } = useRuntimeConfig(event)
-  return $fetch<T>(`${apiBaseUrl}/tmdb/${path}`, {
-    query: { ...query, language: locale.language },
-    serverCache: { maxAge: 7200 },
-  })
+  try {
+    return await $fetch<T>(`${apiBaseUrl}/tmdb/${path}`, {
+      query: { ...query, language: locale.language },
+      serverCache: { maxAge: 7200 },
+    })
+  } catch (error) {
+    if (error instanceof FetchError && error.status === 404)
+      throw createError({ status: 404, message: "Not found on TMDB" })
+    throw error
+  }
 }
 
 export const listMedia = defineHandler({

@@ -69,6 +69,7 @@ export default defineConfig(({ mode }) => ({
   runtimeConfig: {
     apiBaseUrl,
   },
+  server: { cache: { defaults: { maxResolveTime: 10 } } },
   routeRules: {
     "/**": { cache: { maxAge: 120 } },
     "/tmdb/**": { cors: true, swr: 3600 },
