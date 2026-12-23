@@ -1,5 +1,9 @@
 <script lang="ts">
+import { param, read } from "@hamur/adapter-vue";
 import type { PageMeta } from "hamur/app";
+import { getGenre } from "#server";
+
+export const reads = { page: read(getGenre, { type: "movie", genre: param("no") }) };
 
 export const meta = {
   key: (route) => route.fullPath,
@@ -9,11 +13,10 @@ export const meta = {
 <script setup lang="ts">
 import { useData } from "@hamur/adapter-vue";
 import GenreGrid from "#app/components/media/GenreGrid.vue";
-import type { Route } from "./+types/movie";
 
-const data = useData<Route.Name>();
+const data = useData(reads);
 </script>
 
 <template>
-  <GenreGrid :type="data.type" :genre="data.genre" :name="data.name" :first="data.first" />
+  <GenreGrid v-bind="data.page" />
 </template>

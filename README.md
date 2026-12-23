@@ -37,11 +37,11 @@ bunx wrangler deploy --config .output/wrangler.json
 | auto-imports | explicit imports in every file |
 | `app/error.vue`, `clearError({ redirect: '/' })` | `app/error.vue`, `useError()` and `clearError({ redirect: "/" })` from `@hamur/adapter-vue` |
 | `NuxtLink`, `v-slot="{ isActive }"` | `Link`, `custom` with `v-slot="{ attrs, active }"` |
-| top-level `await` of composables in pages | an `x.load.ts` beside each page, read with `useData()` |
-| `app/composables/tmdb.ts` (`$fetch`, LRU cache, `useState`) | handlers in `server/tmdb.ts`, called from loads and components through `#server`; `$fetch` with `serverCache` keeps the upstream answers for 2 hours |
+| top-level `await` of composables in pages | `reads` in each page, shown with `useData(reads)` |
+| `app/composables/tmdb.ts` (`$fetch`, LRU cache, `useState`) | handlers in `server/tmdb.ts`, called from `reads` and components through `#server`; `$fetch` with `serverCache` keeps the upstream answers for 2 hours |
 | `language` from `useNuxtApp().$i18n.locale` | the handler reads the request's locale with `useTranslation(event)` from `@hamur/i18n/server` |
-| `CarouselAutoQuery` awaiting `listMedia` | `useAsyncData(listMedia, input)`, primed by the page's load |
-| `useHead` with `$img(...)` in pages | `head` exported from the load file, with `getImage` from `@hamur/image/vue` |
+| `CarouselAutoQuery` awaiting `listMedia` | `useAsyncData(listMedia, input)`, which takes the value of the page's read |
+| `useHead` with `$img(...)` in pages | `useHead` and `useSeoMeta`, with `getImage` from `@hamur/image/vue` |
 | `definePageMeta({ key, validate, pageTransition })` | `export const meta = { key, validate, pageTransition } satisfies PageMeta` |
 | `@nuxtjs/i18n`, `no_prefix`, `detectBrowserLanguage` | `@hamur/i18n`, `strategy: "no_prefix"`: `?locale`, the `hamur_locale` cookie, then `Accept-Language` |
 | `internationalization/*.json`, `$t` | `locales/<code>.json`, `t` from `useI18n()` |

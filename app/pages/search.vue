@@ -1,5 +1,9 @@
 <script lang="ts">
+import { read, searchParam } from "@hamur/adapter-vue";
 import type { PageMeta } from "hamur/app";
+import { getSearch } from "#server";
+
+export const reads = { page: read(getSearch, { query: searchParam("s") }) };
 
 export const meta = {
   pageTransition: false,
@@ -12,9 +16,9 @@ import { useI18n } from "@hamur/i18n/vue";
 import { searchShows } from "#server";
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import MediaAutoLoadGrid from "#app/components/media/AutoLoadGrid.vue";
-import type { Route } from "./+types/search";
 
-const data = useData<Route.Name>();
+const loaded = useData(reads);
+const data = computed(() => loaded.value.page);
 const router = useRouter();
 const { t } = useI18n();
 
