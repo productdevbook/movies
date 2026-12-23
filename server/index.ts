@@ -2,11 +2,13 @@ import { defineServer } from "hamur/server"
 
 export { apiIndex, ipxProxy, tmdbProxy } from "./proxy.ts"
 export {
-  getGenreList,
+  getFeatured,
+  getGenre,
   getMedia,
   getMediaByGenre,
   getPerson,
   getRecommendations,
+  getSearch,
   listMedia,
   searchShows,
 } from "./tmdb.ts"

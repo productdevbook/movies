@@ -18,12 +18,12 @@
     "format:check": "bun fmt --check ."
   },
   "dependencies": {
-    "@hamur/adapter-vue": "0.3.2",
-    "@hamur/css": "0.3.2",
-    "@hamur/fonts": "0.3.2",
-    "@hamur/i18n": "0.3.2",
-    "@hamur/image": "0.3.2",
-    "hamur": "0.3.2",
+    "@hamur/adapter-vue": "0.6.0",
+    "@hamur/css": "0.6.0",
+    "@hamur/fonts": "0.6.0",
+    "@hamur/i18n": "0.6.0",
+    "@hamur/image": "0.6.0",
+    "hamur": "0.6.0",
     "ipx": "4.1.0",
     "vue": "3.5.46"
   },
